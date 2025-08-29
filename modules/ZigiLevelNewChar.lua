@@ -5,7 +5,6 @@ local EQS = {
 		[1] = "Noon!",
 		[2] = "DoubleGate",
 		[3] = "Menkify!",
-		[4] = "Supermenk",
 	}
 
 local icons = {
@@ -65,53 +64,6 @@ function MakeEqSet(name, icon)
 	if not C_EquipmentSet.GetEquipmentSetID(name) then 
 		C_EquipmentSet.CreateEquipmentSet(name, icon)
 	end
-end
-
-function ZigiLearnDragonriding()
-    if InCombatLockdown() then
-        print("You are in combat - try again after leaving combat")
-    else
-        GenericTraitUI_LoadUI()
-        GenericTraitFrame:SetSystemID(1)
-        if not GenericTraitFrame:IsShown() then ToggleFrame(GenericTraitFrame) end
-
-        local gatherer = false
-        for i = 1, 2 do
-            local index = select(i, GetProfessions()) or 0
-            if index and index > 0 then
-                local skillLine = select(7, GetProfessionInfo(index))
-                if skillLine == 182 or skillLine == 186 then -- Herbalism or Mining
-                    gatherer = true
-                end
-            end
-        end
-
-        if C_AddOns.IsAddOnLoaded("Blizzard_GenericTraitUI") and GenericTraitFrame:IsShown() then
-            local c = C_Traits.GetConfigIDBySystemID(1)
-
-            for x = 1, 10 do
-                for i, n in ipairs(C_Traits.GetTreeNodes(672)) do
-                    local f = C_Traits.GetNodeInfo(c, n)
-                    if #f.entryIDs < 2 then -- Single trait
-                        C_Traits.PurchaseRank(c, n)
-                    else -- Choice node
-                        --print(f.ID)
-
-                        if gatherer and f.ID == 64062 then -- Dragonrider's Cultivation/Dragonrider's Hunt
-                            C_Traits.SetSelection(c, n, f.entryIDs[1]) -- We have Herbalism or Mining, purchase Dragonrider's Cultivation
-                        else -- Any other choice node
-                            C_Traits.SetSelection(c, n, f.entryIDs[2]) -- Otherwise always purchase the second choice
-                        end
-                    end
-                end
-            end
-            -- Save changes
-            C_Traits.CommitConfig(c)
-            ToggleFrame(GenericTraitFrame)
-        else
-            print("Could not open Dragonriding UI")
-        end
-    end
 end
 
 local function ZigiSave()
@@ -183,8 +135,6 @@ local function ZigiEq()
 	local specs = 3
 	if class == "DEMONHUNTER" then
 		specs = 2  
-	elseif class == "DRUID" then 
-		specs = 4 
 	end
 
 	for i = 1, specs do
@@ -212,16 +162,16 @@ function SlashCmdList.ZIGILEVELNEWCHAR(msg, ...)
 			ZigiLoad()
 		elseif msg == "autoLoader" then
 			ZigiAutoLoader()
-		elseif msg == "dragonzigi" then
-			ZigiLearnDragonriding()
+		-- elseif msg == "dragonzigi" then
+		-- 	ZigiLearnDragonriding()
 		elseif msg == "new" then
-			EditModeManagerFrame:SelectLayout(3)
+			-- EditModeManagerFrame:SelectLayout(3)
 			DEFAULT_CHAT_FRAME:AddMessage("ZigiLevelNewChar: Edit Mode Profile Applied",0.5,1.0,0.0)
 			SetCVar("autoLootDefault", 1)
 			DEFAULT_CHAT_FRAME:AddMessage("ZigiLevelNewChar: autoLootDefault set to 1",0.5,1.0,0.0)
 			ZigiLoad()
 			ZigiEq()
-			ZigiLearnDragonriding()
+			-- ZigiLearnDragonriding()
 			-- Configure Battlefield Map
 			if not BattlefieldMapFrame then
 				BattlefieldMap_LoadUI()

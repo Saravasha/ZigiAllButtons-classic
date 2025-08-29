@@ -26,7 +26,6 @@ local function eventHandler(event)
 		local playerSpec = ZG.Player_Info("playerSpec")
 		local playerName = ZG.Player_Info("playerName")
 		local eLevel = ZG.Player_Info("eLevel")
-		local slBP = ZG.Player_Info("slBP")
 		local z = ZG.Player_Info("z")
 		local instanceName = ZG.Instance_Info("instanceName")
 		local instanceType = ZG.Instance_Info("instanceType")
@@ -54,7 +53,7 @@ local function eventHandler(event)
 			["ROGUE"] = "Taivan,Blue Shado-Pan Riding Tiger,Broken Highland Mustang",
 			["PRIEST"] = "Trained Meadowstomper, Glorious Felcrusher, Ivory Hawkstrider, Wild Dreamrunner, Pureheart Courser",
 			["DEATHKNIGHT"] = "Midnight,Bloodgorged Crawg,Pureheart Courser",
-			["WARRIOR"] = "Vicious War Turtle,Infernal Direwolf,Bloodfang Widow,Ironhoof Destroyer",
+			["WARRIOR"] = "Polly Roger",
 			["DRUID"] = "Wild Dreamrunner,Kaldorei Nightsaber,Pureheart Courser,Raven Lord",
 			["DEMONHUNTER"] = "Felsaber,Wild Dreamrunner,Lucid Nightmare,Grove Defiler,Illidari Felstalker,Incognitro, The Indecipherable Felcycle,Hateforged Blazecycle",
 			["EVOKER"] = "",
@@ -73,7 +72,7 @@ local function eventHandler(event)
 			["ROGUE"] = ",Ironbound Wraithcharger,Shadowblade's Murderous Omen,Geosynchronous World Spinner",
 			["PRIEST"] = ",Dread Raven,Lightforged Warframe",
 			["DEATHKNIGHT"] = ",Invincible,Sky Golem",
-			["WARRIOR"] = ",Invincible,Smoldering Ember Wyrm,Valarjar Stormwing,Obsidian Worldbreaker",
+			["WARRIOR"] = ",Polly Roger",
 			["DRUID"] = ",Sky Golem,Ashenvale Chimaera,Leyfeather Hippogryph",
 			["DEMONHUNTER"] = ",Arcanist's Manasaber,Felfire Hawk,Corrupted Dreadwing,Azure Drake,Cloudwing Hippogryph,Leyfeather Hippogryph,Felsteel Annihilator",
 			["EVOKER"] = "",
@@ -112,7 +111,7 @@ local function eventHandler(event)
 				["ROGUE"] = ",Ironbound Wraithcharger,Shadowblade's Murderous Omen,Geosynchronous World Spinner",
 				["PRIEST"] = ",Dread Raven,Lightforged Warframe,Honeyback Harvester",
 				["DEATHKNIGHT"] = ",Invincible,Sky Golem,Honeyback Harvester,",
-				["WARRIOR"] = ",Invincible,Smoldering Ember Wyrm,Valarjar Stormwing,Obsidian Worldbreaker,Honeyback Harvester",
+				["WARRIOR"] = ",Polly Roger",
 				["DRUID"] = ",Sky Golem,Ashenvale Chimaera,Leyfeather Hippogryph,Honeyback Harvester",
 				["DEMONHUNTER"] = ",Arcanist's Manasaber,Felfire Hawk,Corrupted Dreadwing,Azure Drake,Cloudwing Hippogryph,Leyfeather Hippogryph,Felsteel Annihilator,Honeyback Harvester",
 				["EVOKER"] = "",
@@ -177,28 +176,6 @@ local function eventHandler(event)
 			["ZandalariTroll"] = "Jani's Trashpile",
 			["Dracthyr"] = "Lil' Donkey",
 		}
-
-		-- Random Covenant Mount Generator
-		-- Covenant Ground mounts
-		local covGroundMounts = {
-	    	[0] = {""},
-	    	[1] = {"Eternal Phalynx of Courage","Eternal Phalynx of Humility","Eternal Phalynx of Loyalty","Eternal Phalynx of Purity","Phalynx of Courage","Phalynx of Humility","Phalynx of Loyalty","Phalynx of Purity","Ascended Skymane","Sundancer"},
-	    	[2] = {"Battle Gargon Vrednic","Crypt Gargon","Gravestone Battle Gargon","Hopecrusher Gargon","Inquisition Gargon","Sinfall Gargon","Court Sinrunner","Sinrunner Blanchy"},
-	    	[3] = {"Enchanted Dreamlight Runestag","Enchanted Shadeleaf Runestag","Spinemaw Gladechewer","Wildseed Cradle","Swift Gloomhoof","Shimmermist Runner","Arboreal Gulper"},
-	    	[4] = {"Armored Plaguerot Tauralus","Armored War-Bred Tauralus","Lurid Bloodtusk", "Jigglesworth Sr."},
-	    	[5] = {"Colossal Wraithbound Mawrat","Colossal Umbrahide Mawrat","Colossal Soulshredder Mawrat","Colossal Plaguespew Mawrat","Mawsworn Charger","Soulbound Gloomcharger","Fallen Charger"},
-	    	[6] = {"Heartlight Vombata","Adorned Vombata","Anointed Protostag", "Genesis Crawler"},
-		}
-		-- Covenant Flying mounts
-		local covFlyingMounts = {
-	    	[0] = {""},
-	    	[1] = {"Gilded Prowler","Silverwind Larion","Elysian Aquilon","Battle-Hardened Aquilon","Ascendant's Aquilon","Forsworn Aquilon"},
-	    	[2] = {"Harvester's Dredwing","Horrid Dredwing","Rampart Screecher", "Wastewarped Deathwalker", "Restoration Deathwalker"},
-	    	[3] = {"Amber Ardenmoth","Duskflutter Ardenmoth"},
-	    	[4] = {"Predatory Plagueroc","Colossal Slaughterclaw","Marrowfang"},
-	    	[5] = {"Zovaal's Soul Eater"},
-	    	[6] = {"Carcinized Zerethsteed", "Cartel Master's Gearglider","Tazavesh Gearglider"},
-	    }
 
 		-- pvp mount faction converter
 		local factionMounts = {
@@ -395,22 +372,9 @@ local function eventHandler(event)
 			-- end
 		end
 
-		if (playerName == "Fannylands" and playerSpec == 3) then
-			classMount[classk] = "Grove Defiler"
-			flyingMount[classk] = ""
-			pvpRaptorRam = ""
-			groundMount[classk] = "Grove Defiler"
-		end
-
-
-    	covGroundMounts = covGroundMounts[slBP]
-    	covGroundMounts = covGroundMounts[random(#covGroundMounts)]
-    	covFlyingMounts = covFlyingMounts[slBP]
-    	covFlyingMounts = covFlyingMounts[random(#covFlyingMounts)]
-
-		if (class ~= "MONK" and slBP ~= 0) then
-			groundMount[classk] = groundMount[classk]..","..covGroundMounts
-			flyingMount[classk] = flyingMount[classk]..","..covFlyingMounts
+		if (class ~= "MONK") then
+			groundMount[classk] = groundMount[classk]
+			flyingMount[classk] = flyingMount[classk]
 		end
 
 		local mountSlash = "/userandom"
@@ -438,7 +402,7 @@ local function eventHandler(event)
 		end
 
 		-- Zone
-		if level < 10 and PlayerGetTimerunningSeasonID() ~= 1 then
+		if level < 10 then
 			groundMount[classk] = "Summon Chauffeur"
 			classMount[classk] = ""
 			flyingMount[classk] = ""
@@ -452,115 +416,7 @@ local function eventHandler(event)
 			racistMount[race] = ""
 			palaMounts[race] = ""
 			-- print("level < 9")
-		-- Vashj'ir
-		elseif (z == "Vashj'ir" or z == "Kelp'thar Forest" or z == "Shimmering Expanse" or z == "Abyssal Depths") then
-			if class == "DRUID" then
-				flyingMount[classk] = "!Travel Form"
-			elseif class == "MONK" then
-				flyingMount[classk] = "Vashj'ir Seahorse"
-				classMount[classk] = "Vashj'ir Seahorse"
-			-- elseif playerName = "Stabbin" and class == "HUNTER" and race == "Goblin" then
-			-- 	flyingMount[classk] = "Vashj'ir Seahorse"
-			else
-				flyingMount[classk] = "Vashj'ir Seahorse"
-			end
-			mountSlash = "/use "
-			classMount[classk] = ""
-			groundMount[classk] = ""
-			pvpSkellySaber = "" 
-			pvpRaptorRam = "" 
-			pvpKodoMechanostrider = ""
-			prestWolfSteed = ""
-			pvpWolfSteed = ""
-			factionBike = ""
-			factionHog = ""
-			racistMount[race] = ""
-			palaMounts[race] = ""
-		elseif (IsInJailersTower() == true and event == "BAG_UPDATE_DELAYED") then
-		-- Torghast preloader
-			local powerInBags = ""
-			local torghastMountPower = {
-	    		"Maw Seeker Harness",
-				"Deadsoul Hound Harness",
-				"Mawrat Harness",
-				"Spectral Bridle",
-			}
-			for i, torghastMountPower in pairs(torghastMountPower) do
-			    if ZG.Item_Count(torghastMountPower) >= 1 then
-			        powerInBags = torghastMountPowerd
-			    end
-			end
-			mountSlash = "/use "
-			classMount[classk] = ""
-			flyingMount[classk] = ""
-			groundMount[classk] = powerInBags
-			pvpSkellySaber = "" 
-			pvpRaptorRam = "" 
-			pvpKodoMechanostrider = ""
-			prestWolfSteed = ""
-			pvpWolfSteed = ""
-			factionBike = ""
-			factionHog = ""
-			racistMount[race] = ""
-			palaMounts[race] = ""
-			-- DEFAULT_CHAT_ZigiMounts:AddMessage("ZigiAllButtons: MountZoneParser: Torghast = "..z.."",0.5,1.0,0.0)
-		elseif z == "Torghast, Tower of the Damned" then
-			mountSlash = ""
-			classMount[classk] = ""
-			flyingMount[classk] = ""
-			groundMount[classk] = ""
-			pvpSkellySaber = "" 
-			pvpRaptorRam = "" 
-			pvpKodoMechanostrider = ""
-			prestWolfSteed = ""
-			pvpWolfSteed = ""
-			factionBike = ""
-			factionHog = ""
-			racistMount[race] = ""
-			palaMounts[race] = ""
-		elseif z == "Undermine" or instanceName == "Liberation of Undermine" then
-			mountSlash = "/use "
-			classMount[classk] = ""
-			flyingMount[classk] = ""
-			groundMount[classk] = "G-99 Breakneck"
-			pvpSkellySaber = "" 
-			pvpRaptorRam = "" 
-			pvpKodoMechanostrider = ""
-			prestWolfSteed = ""
-			pvpWolfSteed = ""
-			factionBike = ""
-			factionHog = ""
-			racistMount[race] = ""
-			palaMounts[race] = ""
-		elseif z == "The Maw" then
-			mountSlash = "/use "
-			classMount[classk] = ""
-			flyingMount[classk] = ""
-			groundMount[classk] = "Colossal Ebonclaw Mawrat"
-			pvpSkellySaber = "" 
-			pvpRaptorRam = "" 
-			pvpKodoMechanostrider = ""
-			prestWolfSteed = ""
-			pvpWolfSteed = ""
-			factionBike = ""
-			factionHog = ""
-			racistMount[race] = ""
-			palaMounts[race] = ""
-		-- Nazjatar
-		elseif (z == "Nazjatar" or z == "Damprock Cavern") and C_QuestLog.IsQuestFlaggedCompleted(56766) then
-			local randomSeapony = "Inkscale Deepseeker, Fabious, Subdued Seahorse, Crimson Tidestallion"
-			flyingMount[classk] = randomSeapony
-			groundMount[classk] = ""
-			pvpSkellySaber = "" 
-			pvpRaptorRam = "" 
-			pvpKodoMechanostrider = ""
-			prestWolfSteed = ""
-			pvpWolfSteed = ""
-			factionBike = ""
-			factionHog = ""
-			racistMount[race] = ""
-			palaMounts[race] = ""
-			classMount[classk] = ""
+
 		elseif instanceType == "pvp" or instanceType == "arena" then
 			-- pvpmounts if in bg or arena :)
 			factionMounts = {
@@ -676,7 +532,7 @@ local function eventHandler(event)
 			-- palaMounts[race] = ""
 		-- print("Cannot fly in certain areas")
 		-- Dragon Isles
-		elseif instanceName == "The Nokhud Offensive" or ZG.dfZones[z] --[[or (level >= 60 or eLevel >= 60)--]] or PlayerGetTimerunningSeasonID() == 1 then 
+		elseif instanceName == "The Nokhud Offensive" or ZG.dfZones[z] --[[or (level >= 60 or eLevel >= 60)--]] then 
 			-- local dfFlyingMounts = {"Highland Drake", "Renewed Proto-Drake", "Grotto Netherwing Drake",} 						
 			-- flyingMount[classk] = dfFlyingMounts[random(#dfFlyingMounts)]			
 			-- if class == "SHAMAN" then

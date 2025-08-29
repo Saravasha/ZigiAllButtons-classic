@@ -8,10 +8,9 @@ ZigiAllButtons:RegisterUnitEvent("UNIT_PET","player")
 ZigiAllButtons:RegisterEvent("GROUP_ROSTER_UPDATE")
 ZigiAllButtons:RegisterEvent("PLAYER_ENTERING_WORLD")
 ZigiAllButtons:RegisterEvent("PLAYER_LEVEL_UP")
-ZigiAllButtons:RegisterEvent("LEARNED_SPELL_IN_SKILL_LINE")
 ZigiAllButtons:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED")
 ZigiAllButtons:RegisterEvent("TRAIT_CONFIG_UPDATED")
-ZigiAllButtons:RegisterEvent("COVENANT_CHOSEN")
+-- ZigiAllButtons:RegisterEvent("COVENANT_CHOSEN")
 
 local loaded = false
 local locked = false
@@ -100,7 +99,6 @@ local function eventHandler(event)
 	extraRacials = ZA.vars[61]
 	swapblaster = ZA.vars[62]
 
-	local slBP = ZG.Player_Info("slBP")
 	local class = ZG.Player_Info("class")
 	local classk = ZG.Player_Info("classk")
 	local race = ZG.Player_Info("race")
@@ -137,15 +135,6 @@ local function eventHandler(event)
 		pwned = "Warbeast Kraal Dinner Bell"
 	elseif class == "PRIEST" then
 		passengerMount = "The Hivemind"
-	end
-
-	-- CovToys
-	if slBP and ZA.covToys[slBP] then
-		covToys = ZA.covToys[slBP]
-		covToys = covToys[random(#covToys)]
-		if covToys ~= "" then
-			covToys = "\n/use "..covToys
-		end
 	end
 
 	-- if Instanced Content 
@@ -286,7 +275,7 @@ local function eventHandler(event)
 	end
 
 	if not extraRacials[race] and class == "SHAMAN" then
-		extraRacials[race] = (Get_Spell({{"Wind Rush Totem","[@player]",""},{"Earthgrab Totem","[@player]",""},}) or "Zandalari Effigy Amulet")
+		extraRacials[race] = (Get_Spell({{"Windwalk Totem","[@player]",""},{"Earthgrab Totem","[@player]",""},}) or "Zandalari Effigy Amulet")
 	elseif not extraRacials[race] and class == "HUNTER" then
 		extraRacials[race] = "Leather Pet Bed"			
 	elseif not extraRacials[race] then
@@ -356,66 +345,66 @@ local function eventHandler(event)
 
 	if (event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD") then 		
 
-		-- PvP Talents
-		-- Hämta aktiva talents
-		local PvPTalentNames, PvPTalentIcons = {}, {}
-		local i = 0
-		for k, v in pairs(C_SpecializationInfo.GetAllSelectedPvpTalentIDs()) do
-			i = i + 1
-			if i >= 1 then
-				local _, name, icon = GetPvpTalentInfoByID(v)
-				PvPTalentNames[i] = name
-				PvPTalentIcons[i] = icon
-				--[[print(name)--]]
-			end
-		end
-		-- Redigera macron
-		for i = 1, 3 do
-			if PvPTalentNames[i] == "Drink Up Me Hearties" then
-				PvPTalentNames[i] = "Create: Crimson Vial"
-				PvPTalentIcons[i] = 463862
-			end
-			-- if UnitIsPVP("player") == true then
-			-- end
-			if PvPTalentNames[i] then
-				-- Talent finns
-				EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/use [mod,@focus,exists,nodead][mod,@player]"..PvPTalentNames[i].."\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
-			else
-				EditMacro("PvPAT " .. i, nil, 237554, "")
-		    end
-			if class == "SHAMAN" then 
-				if PvPTalentNames[i] == "Shamanism" then
-					if faction == "Alliance" then
-						PvPTalentNames[i] = "Heroism"
-					elseif faction == "Horde" then
-						PvPTalentNames[i] = "Bloodlust"
-					end
-					EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/targetfriendplayer [mod]\n/use [mod,@focus,exists,nodead][mod,help,nodead][mod,@player]"..PvPTalentNames[i].."\n/targetlasttarget [mod]\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
-				end
-				if PvPTalentNames[i] == "Thundercharge" then
-					EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/targetfriendplayer [mod]\n/use [mod,@focus,exists,nodead][mod,help,nodead][mod,@player]"..PvPTalentNames[i].."\n/targetlasttarget [mod]\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
-				end
-			elseif class == "WARLOCK" then
-				if PvPTalentNames[i] == "Call Felhunter" then
-					locPvPQ = "[@mouseover,harm,nodead][]Call Felhunter"
-					locPvPF = "[@focus,harm,nodead]Call Felhunter;"
-				end
-				if PvPTalentNames[i] == "Call Fel Lord" then
-					locPvPExcSeven = "[mod:shift,@player][@cursor]Call Fel Lord"
-				end
-				if PvPTalentNames[i] == "Fel Obelisk" then
-					locPvPSThree = "[@player]Fel Obelisk"
-				end
-			elseif class == "PRIEST" then
-				if PvPTalentNames[i] == "Inner Light and Shadow" then
-					EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "#showtooltip Inner Light and Shadow\n/stopspelltarget\n/stopspelltarget\n/use Inner Shadow\n/use Inner Light")
-				elseif PvPTalentNames[i] == "Thoughtsteal" then
-					EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
-				end
-			elseif class == "WARRIOR" and PvPTalentNames[i] == "Death Wish" then
-				warPvPExc = "[]Death Wish;"
-			end
-		end
+		-- -- PvP Talents
+		-- -- Hämta aktiva talents
+		-- local PvPTalentNames, PvPTalentIcons = {}, {}
+		-- local i = 0
+		-- for k, v in pairs(C_SpecializationInfo.GetAllSelectedPvpTalentIDs()) do
+		-- 	i = i + 1
+		-- 	if i >= 1 then
+		-- 		local _, name, icon = GetPvpTalentInfoByID(v)
+		-- 		PvPTalentNames[i] = name
+		-- 		PvPTalentIcons[i] = icon
+		-- 		--[[print(name)--]]
+		-- 	end
+		-- end
+		-- -- Redigera macron
+		-- for i = 1, 3 do
+		-- 	if PvPTalentNames[i] == "Drink Up Me Hearties" then
+		-- 		PvPTalentNames[i] = "Create: Crimson Vial"
+		-- 		PvPTalentIcons[i] = 463862
+		-- 	end
+		-- 	-- if UnitIsPVP("player") == true then
+		-- 	-- end
+		-- 	if PvPTalentNames[i] then
+		-- 		-- Talent finns
+		-- 		EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/use [mod,@focus,exists,nodead][mod,@player]"..PvPTalentNames[i].."\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
+		-- 	else
+		-- 		EditMacro("PvPAT " .. i, nil, 237554, "")
+		--     end
+		-- 	if class == "SHAMAN" then 
+		-- 		if PvPTalentNames[i] == "Shamanism" then
+		-- 			if faction == "Alliance" then
+		-- 				PvPTalentNames[i] = "Heroism"
+		-- 			elseif faction == "Horde" then
+		-- 				PvPTalentNames[i] = "Bloodlust"
+		-- 			end
+		-- 			EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/targetfriendplayer [mod]\n/use [mod,@focus,exists,nodead][mod,help,nodead][mod,@player]"..PvPTalentNames[i].."\n/targetlasttarget [mod]\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
+		-- 		end
+		-- 		if PvPTalentNames[i] == "Thundercharge" then
+		-- 			EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/targetfriendplayer [mod]\n/use [mod,@focus,exists,nodead][mod,help,nodead][mod,@player]"..PvPTalentNames[i].."\n/targetlasttarget [mod]\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
+		-- 		end
+		-- 	elseif class == "WARLOCK" then
+		-- 		if PvPTalentNames[i] == "Call Felhunter" then
+		-- 			locPvPQ = "[@mouseover,harm,nodead][]Call Felhunter"
+		-- 			locPvPF = "[@focus,harm,nodead]Call Felhunter;"
+		-- 		end
+		-- 		if PvPTalentNames[i] == "Call Fel Lord" then
+		-- 			locPvPExcSeven = "[mod:shift,@player][@cursor]Call Fel Lord"
+		-- 		end
+		-- 		if PvPTalentNames[i] == "Fel Obelisk" then
+		-- 			locPvPSThree = "[@player]Fel Obelisk"
+		-- 		end
+		-- 	elseif class == "PRIEST" then
+		-- 		if PvPTalentNames[i] == "Inner Light and Shadow" then
+		-- 			EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "#showtooltip Inner Light and Shadow\n/stopspelltarget\n/stopspelltarget\n/use Inner Shadow\n/use Inner Light")
+		-- 		elseif PvPTalentNames[i] == "Thoughtsteal" then
+		-- 			EditMacro("PvPAT " .. i, nil, PvPTalentIcons[i], "/stopspelltarget\n/stopspelltarget\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]"..PvPTalentNames[i])
+		-- 		end
+		-- 	elseif class == "WARRIOR" and PvPTalentNames[i] == "Death Wish" then
+		-- 		warPvPExc = "[]Death Wish;"
+		-- 	end
+		-- end
 
 		-- lite b-funktion overrides och setters
 		if class == "SHAMAN" then
@@ -469,12 +458,12 @@ local function eventHandler(event)
 	-- Zone och bag baserade events
 
 	-- Showtooltip on Alt+J
-	if (event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "BAG_UPDATE_DELAYED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_LEVEL_UP" or event == "LEARNED_SPELL_IN_SKILL_LINE") then 
+	if (event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "BAG_UPDATE_DELAYED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_LEVEL_UP" ) then 
 		if class == "MAGE" then
 			classText = "#show "..(Get_Spell("Conjure Mana Gem","item:36799;",";") or "")..(Get_Spell("Arcane Familiar") or "").."\n/use Pilfered Sweeper"
 		end
 	end
-	if (event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_LEVEL_UP" or event == "LEARNED_SPELL_IN_SKILL_LINE") then 
+	if (event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_LEVEL_UP" ) then 
 
 		-- Skulle kunna migrera det här blocket till ZigiSwapper och göra ett funktionsanrop cross addons för b-funktionerna som lagras i classText
 		if class == "SHAMAN" then
@@ -527,7 +516,7 @@ local function eventHandler(event)
 		ZigiSetSwapper()	
 	end
 		        
-	if event == "ZONE_CHANGED_NEW_AREA" or event == "PLAYER_ENTERING_WORLD" or event == "LEARNED_SPELL_IN_SKILL_LINE" then
+	if event == "ZONE_CHANGED_NEW_AREA" or event == "PLAYER_ENTERING_WORLD"  then
 		bfaIsland = difficultyID
 		-- Gör ett nytt macro för ExtraActionButton1 som har en Vindicator Matrix ability bundet när du är på Argus, bind detta till CGenB
 		-- Zone Ability
@@ -549,8 +538,6 @@ local function eventHandler(event)
 		elseif instanceName == "The Shadowlands" and slBP == 4 then
 			zA = "/use [@mouseover,exists,nodead][@cursor]Construct Ability"
 			-- Shadowlands: Construct Ability
-		elseif IsInJailersTower() == true then
-			zA = "/use Activate Empowerment"
 		elseif (bfaIsland == 38) or (bfaIsland == 39) or (bfaIsland == 40) or (bfaIsland == 45) then
 			zA = "/use Wartime Ability"
 			-- print("bfaIsland = "..bfaIsland)
@@ -575,7 +562,7 @@ local function eventHandler(event)
 		EditMacro("WSxCGen+B",nil,nil,"#show\n/click ExtraActionButton1")
 	end
 
-    if (event == "ZONE_CHANGED_NEW_AREA" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "BAG_UPDATE_DELAYED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_LEVEL_UP" or event == "LEARNED_SPELL_IN_SKILL_LINE") then 
+    if (event == "ZONE_CHANGED_NEW_AREA" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "BAG_UPDATE_DELAYED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_LEVEL_UP" ) then 
 
 		if ZG.Item_Count("Darkmoon Cannon") == 1 then 
 			hasCannon = "\n/use Darkmoon Cannon"
@@ -597,18 +584,6 @@ local function eventHandler(event)
 			end
 			if ZG.Item_Count("Gravitational Displacer") >= 1 then
 				hasScrapper = "Gravitational Displacer"
-			end
-	    elseif IsInJailersTower() == true then
-			local torghastAnimaCell = {
-				"Ravenous Anima Cell",
-				"Plundered Anima Cell",
-				"Requisitioned Anima Cell",					
-			}
-			local torghastAnimaCellInBags = ""
-			for i, torghastAnimaCell in pairs(torghastAnimaCell) do
-			    if ZG.Item_Count(torghastAnimaCell) >= 1 then
-			        torghastAnimaCellInBags = torghastAnimaCell
-			    end
 			end
 	    elseif ((z == "The Maw" and instanceName == "The Shadowlands") or (z == "The Rift" and instanceName == "The Shadowlands")) then
 			alt4 = alt4.."\n/use Silver Shardhide Whistle"
@@ -909,23 +884,7 @@ local function eventHandler(event)
 		if hoaEq then
 			hoaEq = "[@mouseover,exists,nodead][@cursor]Heart Essence"
 		end
-		if PlayerGetTimerunningSeasonID() == 1 then
-			covA = pandaremixSpecial("throughputAbilities") or ""
-			sigA = pandaremixSpecial("movementAbilties") or ""
-			sigB = "[@mouseover,exists,nodead,mod][@cursor,mod]"..sigA
-			covB = "[@mouseover,exists,nodead][@cursor]"..covA
-			slBPGen = sigB..";"..covB
-			if ZG.Item_Count("Timeless Scroll of Cleansing") >= 1 then
-				EditMacro("PvPAT 1" , nil, 4549192, "/stopspelltarget\n/stopspelltarget\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]Timeless Scroll of Cleansing")
-			end
-			if ZG.Item_Count("Timeless Scroll of Summoning") >= 1 then
-				EditMacro("PvPAT 2" , nil, 4549182, "/stopspelltarget\n/stopspelltarget\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]Timeless Scroll of Summoning")
-			end
-			if ZG.Item_Count("Drake Treat") >= 1 then
-				EditMacro("PvPAT 3" , nil, 132165, "/stopspelltarget\n/stopspelltarget\n/use [@mouseover,exists,nodead,nomod][@cursor,nomod]Drake Treat")
-			end
-			pwned = pandaremixSpecial("resItem") or ""
-		elseif ((slBP == 2 and class == "WARRIOR") and IsEquippedItem("Heart of Azeroth") and not ZG.slZones[z]) then
+		if ((slBP == 2 and class == "WARRIOR") and IsEquippedItem("Heart of Azeroth") and not ZG.slZones[z]) then
 			sigA = "The Golden Banana"
 			if class == "WARRIOR" then
 				sigA = (Get_Spell({{"Demolish","",""},{"Odyn's Fury","",""},{"Skullsplitter","",""},{"Shield Charge","",""},}) or sigA)
@@ -1086,7 +1045,7 @@ local function eventHandler(event)
 	end
 
 	-- consumablebuilder(bladlast
-	if (event == "TRAIT_CONFIG_UPDATED" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "BAG_UPDATE_DELAYED" or event == "UNIT_PET" or event == "PLAYER_ENTERING_WORLD" or event == "LEARNED_SPELL_IN_SKILL_LINE") then
+	if (event == "TRAIT_CONFIG_UPDATED" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "BAG_UPDATE_DELAYED" or event == "UNIT_PET" or event == "PLAYER_ENTERING_WORLD" ) then
 		
 		EditMacro("WSxBladlast",nil,nil,"#show\n/use "..consumableBuilder("bladlast",faction))
 		-- #show Bloodlust, Time Warp, Netherwinds, Drums and Favorite mount - Ctrl+Shift+V
@@ -1100,12 +1059,12 @@ local function eventHandler(event)
 			EditMacro("WSxFavMount",nil,nil,"#show " ..consumableBuilder("bladlast",faction).. "\n/run if not IsMounted() then C_MountJournal.SummonByID(0) end\n/cast [mounted]Switch Flight Style\n/dismount [mounted]\n/cancelaura Flaming Hoop\n/use Celebration Firework\n/cancelaura Stealth\n/cancelform")
 		end
 		if class == "HUNTER" then
-			EditMacro("WSxGenR",nil,nil,"/stopspelltarget\n/use "..(Get_Spell("Tar Trap","[mod:shift,@mouseover,exists,nodead][mod:shift,@cursor]",";") or "")..Get_Pet_Spell("Master's Call","[mod:ctrl,@player][@mouseover,help,nodead,nomod][help,nodead,nomod]",";")..Get_Pet_Spell("Fortitude of the Bear","[mod:ctrl]",";").."[mod:alt,@focus,harm,nodead][@mouseover,harm,nodead][]Wing Clip\n/targetenemy [noharm]")
+			EditMacro("WSxGenR",nil,nil,"/stopspelltarget\n/use "..(Get_Spell("Tar Trap","[mod:shift,@mouseover,exists,nodead][mod:shift,@cursor]",";") or "")..Get_Spell("Master's Call","[mod:ctrl,@player][@mouseover,help,nodead,nomod][help,nodead,nomod]",";")..Get_Spell("Fortitude of the Bear","[mod:ctrl]",";").."[mod:alt,@focus,harm,nodead][@mouseover,harm,nodead][]Wing Clip\n/targetenemy [noharm]")
 		end
 	end
 
 	-- itembuilder, consumablebuilder
-	if (event == "BAG_UPDATE_DELAYED" or event == "ZONE_CHANGED_NEW_AREA" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "LEARNED_SPELL_IN_SKILL_LINE") then							
+	if (event == "BAG_UPDATE_DELAYED" or event == "ZONE_CHANGED_NEW_AREA" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" ) then							
 		EditMacro("Wx3ShowPot", nil, "INV_MISC_QUESTIONMARK", nil, 1, 1)
 		-- is World Shrinker usable?
 		usable = C_ToyBox.IsToyUsable(109183)
@@ -1185,7 +1144,7 @@ local function eventHandler(event)
 	end
 
 	--grouprosterbuilder, group roster update or spec talent change or on load
-	if (event == "GROUP_ROSTER_UPDATE" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" or event == "LEARNED_SPELL_IN_SKILL_LINE") then
+	if (event == "GROUP_ROSTER_UPDATE" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD" ) then
 		override = ""
 		overrideModCtrl = ""
 		overrideModAlt = ""
@@ -1220,7 +1179,7 @@ local function eventHandler(event)
 		end
 	end
 	
-	if (event == "LEARNED_SPELL_IN_SKILL_LINE" or event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD") then
+	if (event == "ACTIVE_TALENT_GROUP_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_ENTERING_WORLD") then
 		if (class == "WARLOCK" or class == "DEMONHUNTER") then
 			EditMacro("WSxAGen+5",nil,nil,"#show 14\n/targetenemy [noexists]\n/target [nocombat,noexists]Squirrel\n/use 14\n/use [nocombat,noexists]Critter Hand Cannon;[harm,nocombat]Fractured Necrolyte Skull;[help,dead,nocombat]Cremating Torch")
 		else
@@ -1683,7 +1642,7 @@ local function eventHandler(event)
 			EditMacro("WSxCGen+4",nil,nil,"#show\n/cast "..(Get_Spell({{"Bonestorm","",""},{"Unholy Assault","",""},{"Summon Gargoyle","",""},{"Apocalypse","",""},{"Breath of Sindragosa","!",""},{"Empower Rune Weapon","",""},}) or "").."\n/use [spec:1,nocombat]For da Blood God!;[nospec:1,nocombat]Will of Northrend\n/startattack")
 			EditMacro("WSxGen5",nil,nil,"/use "..(Get_Spell("Anti-Magic Zone","[mod:ctrl,@cursor]",";") or "")..(Get_Spell("Frost Strike") or "[@mouseover,exists,nodead][]Death Coil").."\n/startattack\n/cleartarget [dead]\n/use [nospec:2]Aqir Egg Cluster")
 			EditMacro("WSxSGen+5",nil,nil,"#show\n/use "..(Get_Spell({{"Mark of Blood","",""},{"Tombstone","",""},{"Unholy Blight","",""},}) or "[@mouseover,exists,nodead][exists,nodead]Death Coil").."\n/use Angry Beehive\n/startattack")
-			EditMacro("WSxGen6",nil,nil,"#show\n/use "..(Get_Spell({{"Dancing Rune Weapon","[mod:ctrl]",";"},{"Pillar of Frost","[mod:ctrl]",";"},{"Army of the Dead","[mod:ctrl]",";"},}) or "")..(Get_Spell({{"Heart Strike","",""},{"Epidemic","",""},{"Remorseless Winter","",""},}) or "[@player]Death and Decay").."\n/use [mod:ctrl]Angry Beehive")
+			EditMacro("WSxGen6",nil,nil,"#show\n/use "..(Get_Spell({{"Dancing Rune Weapon","[mod:ctrl]",";"},{"Pillar of Frost","[mod:ctrl]",";"},{"Army of the Dead","[mod:ctrl]",";"},}) or "")..(Get_Spell({{"Heart Strike","",""},{"Epidemic","",""},{"Pestilence","",""},{"Remorseless Winter","",""},}) or "[@player]Death and Decay").."\n/use [mod:ctrl]Angry Beehive")
 			EditMacro("WSxSGen+6",nil,nil,"#show "..(Get_Spell({{"Vile Contagion","",""},{"Sacrificial Pact","",""},{"Army of the Dead","",""},}) or "").."\n/use [@player]Death and Decay\n/use [noexists,nocombat,spec:1]Vial of Red Goo\n/stopspelltarget\n/cancelaura Secret of the Ooze")
 			EditMacro("WSxGen7",nil,nil,"#show\n/use "..(Get_Spell("Vile Contagion","[mod:shift]",";") or "")..(Get_Spell({{"Blood Boil","",""},{"Frostscythe","",""},{"Horn of Winter","",""},{"Summon Gargoyle","",""},{"Pillar of Frost","",""},{"Epidemic","",""},}) or ""))
 			EditMacro("WSxGen8",nil,nil,"#show\n/use "..(Get_Spell("Sacrificial Pact","[mod:shift]",";") or "")..(Get_Spell({{"Chill Streak","[@mouseover,harm,nodead][]",""},{"Army of the Dead","",";"},{"Dark Transformation","[nopet]Raise Dead;[pet]",""},{"Sacrificial Pact","",""},{"Empower Rune Weapon","",""},{"Death's Caress","",""},}) or ""))
@@ -1775,14 +1734,14 @@ local function eventHandler(event)
 			EditMacro("WSxGenR",nil,nil,"#show\n/use "..(Get_Spell("Avatar","[mod:ctrl]",";") or "")..(Get_Spell("Piercing Howl","[mod:shift]",";") or "")..(Get_Spell("Intervene","[@mouseover,help,nodead,nomod][help,nodead,nomod]","") or "").."\n/use [mod:alt,@focus,harm,nodead][@mouseover,harm,nodead][]Hamstring\n/startattack")
 			EditMacro("WSxGenT",nil,nil,"#show "..(Get_Spell("Challenging Shout","","") or "").."\n/use [@mouseover,harm,nodead][]Heroic Throw"..swapblaster.."\n/targetenemy [noexists]\n/cleartarget [dead]\n/use Blight Boar Microphone")
 			EditMacro("WSxSGen+T",nil,nil,"#show Taunt\n/use [nocombat,noexists]Blight Boar Microphone;Taunt\n/targetenemy [noexists]")
-		    EditMacro("WSxCGen+T",nil,nil,"#show\n/use "..(Get_Spell("Challenging Shout","","") or ""))
+		    EditMacro("WSxCGen+T",nil,nil,"#show\n/use "..(Get_Spell("Disrupting Shout","","") or ""))
 			EditMacro("WSxGenU",nil,nil,"#show\n/use "..(Get_Spell({{"Intervene","",""},{"Intimidating Shout","",""},{"Rallying Cry","",""},}) or ""))
 			EditMacro("WSxGenF",nil,nil,"#show "..(Get_Spell({{"Berserker Rage","",""},{"Intimidating Shout","",""},}) or "Farwater Conch").."\n/focus [@mouseover,exists] mouseover\n/stopmacro [@mouseover,exists]\n/use [mod:alt]Farwater Conch;[@focus,harm,nodead]Pummel")
 			EditMacro("WSxSGen+F",nil,nil,"#show "..(Get_Spell("Spell Block","","") or "").."\n/use [@focus,harm,nodead]Charge\n/use [@focus,harm,nodead]Pummel\n/use [help,nocombat,mod:alt]B.B.F. Fist;[nocombat,noexists,mod:alt]Gastropod Shell;Faintly Glowing Flagon of Mead")
 			EditMacro("WSxCGen+F",nil,nil,"#show\n/use "..(Get_Spell("Demoralizing Shout") or "Battle Shout"))
 			EditMacro("WSxGenG",nil,nil,"#show\n/use [mod:alt]S.F.E. Interceptor;"..(Get_Spell({{"Shattering Throw","[@mouseover,harm,nodead][harm,nodead]",";"},{"Wrecking Throw","[@mouseover,harm,nodead][harm,nodead]",";"},{"Storm Bolt","[@mouseover,harm,nodead][harm,nodead]",";"},}) or "").."B.B.F. Fist\n/targetenemy [combat,noharm]")
 			EditMacro("WSxSGen+G",nil,nil,"#show\n/use "..(Get_Spell("Storm Bolt") or "Victory Rush").."\n/use [noexists,nocombat]Flaming Hoop")
-		    EditMacro("WSxCGen+G",nil,nil,"#show\n/use "..(Get_Spell("Spell Block") or ""))
+		    EditMacro("WSxCGen+G",nil,nil,"#show\n/use "..(Get_Spell("Mass Spell Reflection") or ""))
 			EditMacro("WSxCSGen+G",nil,nil,"#show\n/use [nocombat,noexists]Hraxian's Unbreakable Will;"..(Get_Spell("Bitter Immunity","","") or "Fyrakk's Frenzy").."\n/cancelaura Blessing of Protection\n/cancelaura Words of Akunda")
 			EditMacro("WSxGenH",nil,nil,"#show Battle Shout\n/use [nomounted]Darkmoon Gazer;"..(Get_Spell("Bitter Immunity") or "").."\n/run if not (InCombatLockdown()) then if IsMounted() then DoEmote(\"mountspecial\") end end")
 			EditMacro("WSxGenX",nil,nil,"#show\n/use "..(Get_Spell("Defensive Stance","[mod:alt,nostance:1]!",";") or "")..(Get_Spell({{"Battle Stance","[mod:alt]!",";"},{"Berserker Stance","[mod:alt]!",";"},}) or "")..(Get_Spell({{"Last Stand","[nomod]",";"},{"Intimidating Shout","[nomod]",";"},{"Rallying Cry","[nomod]",";"},}) or "")..(Get_Spell({{"Intervene","\n/targetfriend [mod:shift,nohelp]\n/use [mod:shift,help,nodead]","\n/targetlasttarget [mod:shift]"},{"Avatar","[mod:shift]",""},}) or ""))	
@@ -1947,7 +1906,7 @@ local function eventHandler(event)
 		end -- avslutar class
 		-- toys: injecting ootas..covToys into macroBody
 		local _,_,body = GetMacroInfo("WSxCGen+E")
-		EditMacro("WSxCGen+E",nil,nil,body..oOtas..covToys)
+		EditMacro("WSxCGen+E",nil,nil,body..oOtas)
 	end	-- avslutar racials[race]			
 end -- events
 

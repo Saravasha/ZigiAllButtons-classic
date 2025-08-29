@@ -172,7 +172,7 @@ function ZG.Player_Info(method)
 		ZG.sex = sex
 		method = sex
 	elseif method == "playerSpec" then
-		local playerSpec = GetSpecialization(false,false)
+		local playerSpec = GetPrimaryTalentTree()
 		ZG.playerSpec = playerSpec
 		method = playerSpec
 	elseif method == "playerName" then
@@ -196,24 +196,24 @@ function ZG.Player_Info(method)
 		local z, m, mA, mP = GetZoneText(), "", "", ""
 		ZG.z = z
 		method = z
-	elseif method == "slBP" then
-		local z = GetZoneText()
-		local level = UnitLevel("player")
-		local eLevel = UnitEffectiveLevel("player")
-		local slBP = C_Covenants.GetActiveCovenantID(ZG.covenantsEnum)
-		if slBP == 0 then
-			if (level > 50) or (eLevel > 50) then
-				if (level < 60) or (eLevel < 60) then
-					if ZG.slZones[z] then
-						slBP = 5
-					elseif not ZG.slZones[z] then
-						slBP = 6
-					end
-				end
-			end
-		end
-		ZG.slBP = slBP
-		method = slBP
+	-- elseif method == "slBP" then
+	-- 	local z = GetZoneText()
+	-- 	local level = UnitLevel("player")
+	-- 	local eLevel = UnitEffectiveLevel("player")
+	-- 	local slBP = C_Covenants.GetActiveCovenantID(ZG.covenantsEnum)
+	-- 	if slBP == 0 then
+	-- 		if (level > 50) or (eLevel > 50) then
+	-- 			if (level < 60) or (eLevel < 60) then
+	-- 				if ZG.slZones[z] then
+	-- 					slBP = 5
+	-- 				elseif not ZG.slZones[z] then
+	-- 					slBP = 6
+	-- 				end
+	-- 			end
+	-- 		end
+	-- 	end
+	-- 	ZG.slBP = slBP
+	-- 	method = slBP
 	elseif method == "classk" then
 		local _,class = UnitClass("player")
 		local _,race = UnitRace("player")

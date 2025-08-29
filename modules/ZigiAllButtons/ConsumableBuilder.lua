@@ -93,9 +93,9 @@ function consumableBuilder(consumable,macroCond,semiCol)
     	-- Throughput Potion parser
 		if instanceType == "pvp" and ZG.Item_Count("Saltwater Potion", false, true) >= 1 then
 			hasPot = "Saltwater Potion"
-		elseif IsInJailersTower() == true and ZG.Item_Count("Fleeting Frenzy Potion", false, true) >= 1 then
+		elseif ZG.Item_Count("Fleeting Frenzy Potion", false, true) >= 1 then
 			hasPot = "Fleeting Frenzy Potion"
-		elseif IsInJailersTower() == true and ZG.Item_Count("Mirror of the Conjured Twin", false, true) >= 1 then
+		elseif ZG.Item_Count("Mirror of the Conjured Twin", false, true) >= 1 then
 			hasPot = "Mirror of the Conjured Twin"
 		else
 

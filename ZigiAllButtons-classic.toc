@@ -1,5 +1,5 @@
-## Interface: 110000
-## Title: |cff1985d1Zigi|r |cff00b2ffAll|r |cff1994ffButtons|r
+## Interface: 50000
+## Title: |cff1985d1Zigi|r |cff00b2ffAll|r |cff1994ffButtons|r |cff1994ffClassic|r
 ## Notes: This addons purpose is to consolidate all character's macros and make them change relevancy upon the event PLAYER_ENTERING_WORLD. 
 
 ## Author: Raxana, Queen ov all Noons
@@ -14,6 +14,7 @@ modules\ZigiAllButtons\HSAction.lua
 modules\ZigiAllButtons\HSBuilder.lua
 modules\ZigiAllButtons\ItemBuilder.lua
 modules\ZigiAllButtons\PandaRemixSpecial.lua
+modules\ZigiAllButtons\GetSpells.lua
 modules\ZigiAllButtons\SkillBuilder.lua
 
 modules\ZigiHunter.lua
@@ -22,10 +23,10 @@ modules\ZigiMounts.lua
 modules\ZigiSwapper.lua
 modules\ZigiTargetCaller.lua
 
-ZigiAllButtons.lua
+ZigiAllButtons-classic.lua
 
 # To load files in other folders, use this convention
 # globals\globals.lua
 
-## SavedVariables: ZigiLevelNewCharDB
+## SavedVariables: ZigiLevelNewCharDB, ZigiGetSpellsDB
 

@@ -1,7 +1,6 @@
 -- Huvudfunktion, Togglar pets, sätter player titel
 function ZigiRunSwapper()
 
-	local slBP = ZG.Player_Info("slBP")
 	local class = ZG.Player_Info("class")
 	local classk = ZG.Player_Info("classk")
 	local race = ZG.Player_Info("race")
@@ -82,9 +81,9 @@ function ZigiRunSwapper()
 			[3] = {"Arfus","Boneshard","Mr. Bigglesworth","Naxxy","Vilebrood Whelpling","N'Ruby","Putrid Geist","Gruesome Belcher","Grotesque"},
 		},
 		["WARRIOR"] = {
-			[1] = {"Darkmoon Rabbit","Brul","Garrlok", factionWarPet, factionMurloc,sq,ds},
-			[2] = {"Sunborne Val'kyr","Garrlok", factionWarPet, factionMurloc,sq,ds},
-			[3] = {"Darkmoon Rabbit","Brul","Garrlok", factionWarPet, factionMurloc,sq,ds},
+			[1] = {"Flurky"},
+			[2] = {"Flurky"},
+			[3] = {"Flurky"},
 		},
 		["DRUID"] = {
 			[1] = {"Stardust","Singing Sunflower","Ragepeep","Slyvy"},
@@ -121,16 +120,6 @@ function ZigiRunSwapper()
 			[2] = {"Cobalt Raven","Spectral Raven","Infected Fawn","Blighthawk","Blighted Squirrel","Gillvanas"},
 			[3] = {"Cobalt Raven","Spectral Raven","Infected Fawn","Blighthawk","Blighted Squirrel","Gillvanas"},
 		},
-	}
-
-	local covPets = {
-		[0] = {"Terky","Gurgl","Murgle","Squirky","Glimr"},
-		[1] = {"Ruffle","Lost Featherling","Steward Featherling","Courage","Purity","Larion Pouncer","Helpful Glimmerfly"},
-		[2] = {"Sinheart","Burdened Soul","Dal","Dredger Butler","Will of Remornia","Char"},
-		[3] = {"Trootie","Floofa","Gloober, as G'huun","Sir Reginald","Lavender Nibbler","Willowbreeze"},
-		[4] = {"Jiggles","Micromancer","Minimancer","Toenail","Shy Melvin","Oonar's Arm","Sludge Feeler"},
-		[5] = {"Mawsworn Minion","Ashen Chomper","Deathseeker","Mord'al Eveningstar","Tower Deathroach","Torghast Lurker","Lightless Tormentor","Gilded Darknight","Eye of Allseeing","Eye of Extermination","Eye of Affliction"},
-		[6] = {"Pocopoc","Momma Vombata","Tarachnid Stalker","Gizmo","Rarity","Flawless Amethyst Baubleworm","Ruby Baubleworm","Topaz Baubleworm","Turquoise Baubleworm","Anima Wyrmling"},
 	}
 
 	-- Main Titles
@@ -275,20 +264,8 @@ function ZigiRunSwapper()
 		}					
 	end
 
-	-- local slBP = ZG.slBP()
-   	if (slBP == 0 and ((level > 50 or eLevel > 50) and (level < 60 or eLevel < 60)) and ZG.slZones[z]) or (slBP == 0 and ZG.slZones[z]) then
-		SST[playerSpec] = 462 --"Maw Walker"
-	elseif slBP == 0 and ((level > 50 or eLevel > 50) and (level < 60 or eLevel < 60)) and not ZG.slZones[z] then
-		SST[playerSpec] = 463 --"Veilstrider"
-	end
-
 	if C_EquipmentSet.GetEquipmentSetID("Casual") == nil then
 		MakeEqSet("Casual")
-	end
-
-	if covPets[slBP] then
-		covPets = covPets[slBP]
-		covPets = covPets[random(#covPets)]
 	end
 
 	if (class == "SHAMAN" and race == "Troll") then
@@ -360,7 +337,7 @@ function ZigiRunSwapper()
 		pets = {"Mitzy","Clockwork Rocket Bot","Father Winter's Helper","Winter's Little Helper","Rotten Little Helper","Globe Yeti","Grumpling","Jingles","Lumpy","Tiny Snowman","Winter Reindeer","Grunch","Portentous Present"}
 	end
 
-	if C_PvP.IsWarModeActive() == true or instanceType == "pvp" or instanceType == "arena" then
+	if instanceType == "pvp" or instanceType == "arena" then
 		SST[playerSpec] = 383 -- Contender
 		local pvpTitles = {
 			94,  --"of the Alliance",
@@ -398,16 +375,6 @@ function ZigiRunSwapper()
 
 	if IsEquippedItem("Mirror of the Blademaster") or (difficultyID == 24 or difficultyID == 33) then
 		SST[playerSpec] = 361 -- Timelord title
-		pets = {"Infinite Whelpling","Timeless Mechanical Dragonling","Ominous Flame","Paradox Spirit"}
-	end
-
-	--Timerunning
-	if PlayerGetTimerunningSeasonID() == 1 then
-		if IsTitleKnown(306) then
-			SST[playerSpec] = 306 -- Legend of Pandaria title
-		elseif IsTitleKnown(361) then
-			SST[playerSpec] = 361-- Timelord
-		end
 		pets = {"Infinite Whelpling","Timeless Mechanical Dragonling","Ominous Flame","Paradox Spirit"}
 	end
 
@@ -484,7 +451,7 @@ function ZigiEqSetSwapper()
 	-- end
 
 	-- War mode / Pvp / Arena
-	if C_PvP.IsWarModeActive() == true or instanceType == "pvp" or instanceType == "arena" then
+	if instanceType == "pvp" or instanceType == "arena" then
 		EQS[playerSpec] = "PvP"
 	end
 
@@ -555,17 +522,8 @@ function ZigiSetSwapper()
 		pepeState = ""
 	end
 
-	-- Timewalking
-	if (difficultyID == 24 or difficultyID == 33) or PlayerGetTimerunningSeasonID() == 1 then
-		if not ZG.Player_Aura("Accelerated Time") then
-			swapToy = "\n/use Investi-gator's Pocketwatch"
-		else
-			swapToy = ""
-		end
-	end
-
 	-- War mode / Pvp / Arena
-	if C_PvP.IsWarModeActive() == true or instanceType == "pvp" or instanceType == "arena" then
+	if instanceType == "pvp" or instanceType == "arena" then
 		swapToy = "\n/use Horde War Banner\n/use Rallying War Banner"
 		if faction == "Alliance" then
 			swapToy = "\n/use Alliance War Banner\n/use Rallying War Banner"
